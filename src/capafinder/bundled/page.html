@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capafinder</title>
+<style>
+*,*:before,*:after{box-sizing:border-box}
+:root{--plum:#4a1942;--ink:#26131f;--lilac:#eadff0;--pale:#f8f4fa;--pink:#b3266d;--line:#cdb8d6}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Optima,Candara,"Gill Sans","Noto Sans",Ubuntu,sans-serif}
+.top{background:var(--plum);color:#fff;padding:44px 24px 34px}.in{max-width:1080px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,52px);line-height:1.08;font-weight:500;margin:0 0 14px;max-width:18em}
+.top p{max-width:62ch;margin:0 0 22px}
+.pick{display:flex;flex-wrap:wrap;gap:0;border-radius:99px}
+.pick button{font:inherit;font-size:16px;color:#fff;background:none;border:1.5px solid #b58fb0;padding:9px 16px;margin:0 -1.5px -1.5px 0;cursor:pointer}
+.pick button[aria-pressed=true]{background:#fff;color:var(--plum);border-color:#fff}
+:focus-visible{outline:3px solid #f2a7cc;outline-offset:2px}
+main{max-width:1080px;margin:0 auto;padding:0 24px 60px}
+.asked{font-size:clamp(20px,2.6vw,26px);line-height:1.4;margin:30px 0 4px;max-width:36em}
+h2{font-size:27px;font-weight:500;line-height:1.2;margin:50px 0 12px;color:var(--plum)}p{max-width:70ch;margin:0 0 14px}
+.small{font-size:15px}a{color:var(--pink)}
+.pair{display:grid;grid-template-columns:5fr 7fr;margin:0 0 16px}
+.pair>div{padding:16px 20px}.said{background:var(--lilac);border-radius:16px 0 0 0}.miss{background:var(--plum);color:#fff;border-radius:0 0 16px 0}.miss a{color:#f7c6df}
+.who{display:block;font-weight:700;margin-bottom:4px}.src{display:block;font-size:15px;margin-top:8px}
+ul{margin:0;padding:0;list-style:none}.sim li{padding:12px 0;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:230px 1fr;gap:8px 28px;border-top:2px solid var(--plum);padding:16px 0 20px}
+.step h3{margin:0;font-size:20px;font-weight:700;line-height:1.25}.guide{color:#5d4356;margin:0 0 10px}
+.ask{background:var(--pale);padding:12px 16px;margin:0 0 8px}.ask b{color:var(--pink)}
+.fill{border-bottom:2px dotted var(--plum);padding:4px 0 4px;margin:10px 0 0;color:#5d4356}
+table{border-collapse:collapse;width:100%;margin:10px 0 18px}th,td{text-align:right;padding:9px 10px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+th:first-child{text-align:left;font-weight:400;padding-left:0}thead th{border:0;font-weight:700}.us th,.us td{font-weight:700!important}caption{text-align:left;font-weight:700;padding:8px 0 2px}
+@media(max-width:700px){.top{padding:28px 16px 22px}main{padding:0 16px 40px}.pair,.step{grid-template-columns:1fr}.said{border-radius:16px 16px 0 0}.miss{border-radius:0 0 16px 16px}thead{display:none}tr{display:block;border-top:1px solid var(--line);padding:8px 0}tbody th,td{display:flex;justify-content:space-between;border:0;padding:2px 0}td:before{content:attr(data-l)}tbody th:first-child{font-weight:700}.pick button{flex:1 1 46%;text-align:left}}
+</style></head><body>
+<div class="top"><div class="in"><h1>What did FDA say last time someone made this mistake?</h1>
+<p>An inspector finds a problem in a medicine factory. Capafinder looks for the same problem in FDA's public warning letters. It shows which replies FDA did not accept, and why, before you write yours.</p>
+<div class="pick" id="pick" role="group" aria-label="Example finding"></div></div></div>
+<main>
+<p class="asked" id="q" aria-live="polite"></p><p class="small">We made up this finding for the demo. All quotes below are FDA's own words from real letters.</p>
+<h2>What firms promised, and what was missing</h2><div id="pairs"></div>
+<h2>The same problem before</h2><ul class="sim" id="sim"></ul>
+<h2>An outline for the reply</h2><p>The five parts follow FDA's draft guidance of March 2026. Under each part are requests that FDA made in similar letters. The dotted lines are for facts that only the factory knows. Nothing is filled in for you.</p><div id="plan"></div>
+<p class="small"><span id="dead"></span> Source: <a href="https://www.fda.gov/media/191427/download">FDA draft guidance</a>. It is a draft, its recommendations are not binding, and it may change.</p>
+
+<h2>Does it find the right cases?</h2>
+<p>We took {{TESTL}} newer letters as questions and searched only {{LIBL}} older ones ({{LIBF}} findings). A match counts when FDA cited the same rule in both. Rule numbers were taken out of the text first.</p>
+<table><caption>Searching with FDA's opening sentence, {{QH}} questions</caption><thead><tr><th></th><th>First match, same rule</th><th>First five, same rule</th><th>Requests foreseen</th></tr></thead><tbody>{{HEADING}}</tbody></table>
+<table><caption>Searching with only the facts that follow, {{QD}} questions</caption><thead><tr><th></th><th>First match, same rule</th><th>First five, same rule</th><th>Requests foreseen</th></tr></thead><tbody>{{DETAIL}}</tbody></table>
+<p>{{VERDICT}}</p>
+<p class="small">"Requests foreseen" is the share of what FDA asked for in the newer letter that was already in our outline, in nearly the same words. FDA reuses many of its requests, which helps. Results recorded on {{MEASURED}}.</p>
+<h2>What to keep in mind</h2>
+<p>Warning letters show only the replies that failed. A reply that FDA accepted leads to no letter, so this page cannot show you a good one. The test questions are FDA's own words, and an inspector's note or your own may be harder to match. Every quote needs reading in its full letter. This is not legal advice.</p>
+<p class="small">Letters: U.S. Food and Drug Administration, {{LETTERS}} drug manufacturing letters issued from {{FROM}} to {{TO}}, fetched on {{MEASURED}}. Letters may have been changed or closed since. "(b)(4)" marks what FDA blacked out, and "[...]" marks where we shortened a quote. No language model is used.</p>
+</main><script>
+const D={{DATA}},$=i=>document.getElementById(i);
+function el(t,c,x){const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function src(x){const s=el('span','src'),a=el('a','','Letter of '+x.date);a.href=x.url;s.append(a,`, item ${x.number}, 21 CFR ${x.rules.join(', ')}`);return s}
+function show(d){[...$('pick').children].forEach((b,i)=>b.setAttribute('aria-pressed',D[i]==d));$('q').textContent=d.question;
+for(const k of['pairs','sim','plan'])$(k).replaceChildren();
+d.pairs.slice(0,3).forEach(p=>{const r=el('div','pair'),a=el('div','said'),b=el('div','miss');a.append(el('span','who','The firm, as FDA put it'),p.said);b.append(el('span','who','FDA'),p.missing,src(p));r.append(a,b);$('pairs').append(r)});
+d.similar.forEach(s=>{const l=el('li','',s.heading);l.append(src(s));$('sim').append(l)});
+d.plan.forEach(p=>{const r=el('div','step'),b=el('div');b.append(el('p','guide','\u201c'+p.guidance+'\u201d'));p.asks.slice(0,3).forEach(a=>{const x=el('div','ask');x.append(el('b','',`Asked in ${a.letters} of ${d.found} similar letters. `),a.text,src(a));b.append(x)});b.append(el('div','fill',p.blank+':'));r.append(el('h3','',p.part),b);$('plan').append(r)});
+$('dead').textContent=d.deadline}
+D.forEach(d=>{const b=el('button','',d.name);b.onclick=()=>show(d);$('pick').append(b)});show(D[0]);
+</script></body></html>
